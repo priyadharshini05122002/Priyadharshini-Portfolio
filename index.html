@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Priyadharshini Prabakaran — Portfolio</title>
+  <meta name="description" content="Personal portfolio — developer, projects, contact." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:rgba(11,18,32,0.75);
+      --muted:#9aa4b2;
+      --accent:#6ee7b7; 
+      --secondary:#60a5fa; 
+      --glass: rgba(255,255,255,0.05);
+      --maxw:1200px;
+      font-family: 'Poppins', sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      color:#e6eef6;
+      line-height:1.6;
+      padding:0;
+      overflow-x:hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Background Video + Overlay */
+    /* Background Video + Overlay */
+.bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -3;
+  filter: brightness(2); /* brighter than 50% */
+}
+
+.overlay {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(12, 17, 5, 0.893); /* more transparent */
+  z-index: -2;
+}
+
+    /* Particles */
+    .particles {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      z-index:-1;
+      pointer-events:none;
+    }
+
+    /* Animations */
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes fadeLeft{0%{opacity:0;transform:translateX(-40px)}100%{opacity:1;transform:translateX(0)}}
+    @keyframes glowPulse {0%,100%{box-shadow:0 0 10px var(--accent);}50%{box-shadow:0 0 25px var(--secondary);}}
+    @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    .container{
+      width:100%; max-width:var(--maxw);
+      margin:auto;
+      padding:32px 20px;
+      animation:fadeUp 1s ease-in-out;
+    }
+
+    header{
+      position:sticky; top:0; z-index:1000;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:14px 20px;
+      background:rgba(15,23,36,0.85);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      animation:fadeUp 1s ease-in-out;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    nav{display:flex;gap:16px}
+    nav a{
+      color:var(--muted); text-decoration:none; font-weight:600; transition:0.3s; position:relative;
+    }
+    nav a::after{
+      content:""; position:absolute; bottom:-4px; left:0; width:0%; height:2px; background:var(--accent); transition:0.3s;
+    }
+    nav a:hover{color:var(--accent)}
+    nav a:hover::after{width:100%}
+
+    .hero{display:grid; grid-template-columns:1fr 380px; gap:40px; align-items:center; padding:80px 0;}
+    .intro h1{
+      font-size:44px;font-weight:700;line-height:1.2;margin-bottom:12px;
+      background:linear-gradient(90deg,var(--accent),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:fadeLeft 1.2s ease-in-out;
+    }
+    .intro p{color:var(--muted);margin-bottom:20px;font-size:18px}
+    .cta{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;
+      transition:0.3s;cursor:pointer;display:inline-block;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--secondary));
+      color:#022;
+      box-shadow:0 4px 14px rgba(0,0,0,0.3);
+      animation:float 4s ease-in-out infinite;
+    }
+    .btn-primary:hover{transform:translateY(-3px) scale(1.07)}
+    .btn-ghost{
+      background:transparent;border:1px solid var(--muted);color:var(--muted)
+    }
+    .btn-ghost:hover{
+      color:var(--accent);border-color:var(--accent);transform:scale(1.08)
+    }
+
+    .profile{
+      display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+      background:var(--card);padding:20px;border-radius:16px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.4);
+      transition:transform 0.4s, box-shadow 0.4s;
+      animation:fadeUp 1.3s ease-in-out;
+    }
+    .profile:hover{
+      transform:translateY(-8px) scale(1.04);
+      box-shadow:0 10px 25px rgba(110,231,183,0.4);
+    }
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .pill{
+      background:var(--glass);padding:8px 14px;border-radius:999px;
+      font-weight:600;color:var(--muted);transition:0.3s;
+    }
+    .pill:hover{
+      background:linear-gradient(90deg,var(--accent),var(--secondary));
+      color:#022;transform:scale(1.12)
+    }
+
+    main{display:grid;gap:40px;margin-top:20px}
+    .card{
+      padding:28px;border-radius:16px;background:var(--card);
+      backdrop-filter:blur(10px);
+      box-shadow:0 6px 24px rgba(0,0,0,0.5);
+      animation:fadeUp 1.2s ease-in-out;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .card:hover{
+      transform:translateY(-8px); box-shadow:0 12px 28px rgba(0,0,0,0.7);
+    }
+    .card h2{
+      margin-bottom:12px;font-size:26px;color:var(--accent);position:relative
+    }
+    .card h2::after{
+      content:"";display:block;width:50px;height:3px;
+      background:var(--secondary);margin-top:6px;border-radius:4px;
+      animation:fadeUp 1.5s;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;margin-top: 20px;padding-left: 20px;
+      border-left: 3px solid var(--accent);
+    }
+    .timeline-item {
+      margin-bottom: 30px;position: relative;padding-left: 20px;
+      transition:transform .3s;
+    }
+    .timeline-item:hover{transform:translateX(8px)}
+    .timeline-item::before {
+      content: "";position: absolute;left: -11px;top: 6px;
+      width: 14px;height: 14px;border-radius: 50%;
+      background: var(--accent);box-shadow: 0 0 15px var(--secondary);
+    }
+
+    /* Project grid */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px
+    }
+    .project{
+      padding:20px;border-radius:14px;background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      transition:0.4s;cursor:pointer;position:relative;overflow:hidden;
+    }
+    .project::after{
+      content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+      transition:0.6s;
+    }
+    .project:hover::after{left:100%}
+    .project:hover{
+      transform:translateY(-8px) scale(1.05);
+      border-color:var(--accent);
+      box-shadow:0 0 20px rgba(110,231,183,0.4);
+    }
+
+    footer{margin-top:40px;padding:20px;text-align:center;color:var(--muted);
+      font-size:14px;border-top:1px solid rgba(255,255,255,0.05)}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;text-align:center}
+      .intro h1{font-size:32px}
+    }
+    @media(max-width:480px){
+      header{flex-direction:column;gap:12px}
+      nav{flex-wrap:wrap;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video + Overlay -->
+  <video autoplay muted loop class="bg-video">
+  <source src="3141211-uhd_3840_2160_25fps.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+  <div class="overlay"></div>
+  <canvas class="particles"></canvas>
+
+  <header>
+    <div class="brand">
+      <div>
+        <div style="font-weight:800">Priyadharshini Prabakaran</div>
+        <div style="font-size:12px;color:var(--muted)">Java Full Stack Developer</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="intro">
+        <h1>Hello, I'm <span>Priyadharshini Prabakaran</span></h1>
+        <div style="color:var(--muted);font-size:14px">Passionate Learner & Tech Enthusiast</div>
+        <p>A passionate full stack developer building modern, responsive web applications with Java and the latest web technologies.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+          <a class="btn btn-ghost" href="Priyadharshini P.pdf" target="_blank">Download CV</a>
+        </div>
+      </div>
+      <div class="profile">  
+        <div class="skills">
+          <span class="pill">Java</span>
+          <span class="pill">JSP/Servlets</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">HTML & CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <main>
+      <section id="about" class="card">
+        <h2>About Me</h2>
+        I am Priyadharshini P, a recent <strong>MCA graduate</strong> from 
+        <strong>Paavai Engineering College</strong>.  
+        With a strong foundation in software development, I have hands-on experience 
+        in <strong>Java, Web Technologies (HTML, CSS, JSP, Servlets)</strong>, 
+        and <strong>Database Management (MySQL)</strong>.  
+        I have also worked on projects involving <strong>cloud security, machine learning, 
+        and full-stack web development</strong>.  
+      </section>
+
+      <!-- Journey Section -->
+      <section id="journey" class="card">
+        <h2>My Journey</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>MCA - Master of Computer Applications</h3>
+            <span class="timeline-date">2025</span>
+            <p>Paavai Engineering College, Namakkal</p>
+            <p>Specialized in software development, web technologies, and cloud computing. Worked on projects like <strong>Cloud Intrusion Detection</strong>.</p>
+            <p>CGPA:7.9</p>
+          </div>
+          <div class="timeline-item">
+            <h3>B.Sc. Computer Science</h3>
+            <span class="timeline-date">2023</span>
+            <p>Pavai Arts and Science College for Women</p>
+            <p>Built a strong foundation in programming and database management. Learned Java, SQL.</p>
+            <p>CGPA:7.7</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Higher Secondary (HSC)</h3>
+            <span class="timeline-date">2020</span>
+            <p>Jay Matric Higher Secondary School, Salem</p>
+            <p>Chose Computer Science stream which sparked my passion for coding and problem solving.</p>
+            <p>CGPA:7.4</p>
+          </div>
+          <div class="timeline-item">
+            <h3>SSLC</h3>
+            <span class="timeline-date">2018</span>
+            <p>Jay Matric Higher Secondary School, Salem</p>
+            <p>Completed schooling with strong academic performance and active participation in extracurricular activities.</p>
+            <p>CGPA:8.3</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="card">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <div class="project">
+            <h3>Restaurant Order Manager</h3>
+            <p>JSP + Servlets + MySQL. Handles orders, menus, and restaurant details with caching and image storage.</p>
+          </div>
+          <div class="project">
+            <h3>Cloud Intrusion Detection</h3>
+            <p>Improved cloud security using SCAE for feature extraction and SVM for classification.</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Skills Section -->
+      <section id="skills" class="card">
+        <h2>Skills</h2>
+        <div style="display:flex;gap:20px;flex-wrap:wrap">
+          <div><strong>Languages</strong><div style="color:var(--muted)">Java, JavaScript, HTML, CSS</div></div>
+          <div><strong>Frameworks</strong><div style="color:var(--muted)">JSP, Servlets, Bootstrap</div></div>
+          <div><strong>Tools</strong><div style="color:var(--muted)">MySQL, Git</div></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="card">
+        <h2>Contact</h2>
+        <p>If you'd like to collaborate or hire me, feel free to reach out!</p>
+        <form onsubmit="event.preventDefault(); sendEmail();" style="display:grid;gap:10px">
+          <input name="name" placeholder="Your Name" required style="padding:12px;border-radius:8px;background:transparent;border:1px solid var(--muted);color:inherit" />
+          <input name="email" placeholder="Your Email" required style="padding:12px;border-radius:8px;background:transparent;border:1px solid var(--muted);color:inherit" />
+          <textarea name="message" placeholder="Message" required style="padding:12px;border-radius:8px;background:transparent;border:1px solid var(--muted);color:inherit;height:120px"></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+        <p style="margin-top:10px;color:var(--muted)">Or email me at <a href="mailto:priyaprabakaran524@gmail.com" style="color:var(--accent);text-decoration:none">priyaprabakaran524@gmail.com</a></p>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>© 2025 Priyadharshini Prabakaran</footer>
+
+  <script>
+    function sendEmail(){
+      const f=document.querySelector('form');
+      const name=encodeURIComponent(f.name.value);
+      const body=`Name: ${f.name.value}%0D%0AEmail: ${f.email.value}%0D%0A%0D%0A${f.message.value}`;
+      window.location.href=`mailto:priyaprabakaran524@gmail.com?subject=Portfolio Contact from ${name}&body=${body}`;
+    }
+
+    // Particle animation
+    const canvas = document.querySelector(".particles");
+    const ctx = canvas.getContext("2d");
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    const particles = Array.from({length: 50}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*2+1,
+      dx: (Math.random()-0.5)/2, dy: (Math.random()-0.5)/2
+    }));
+    function animateParticles(){
+      ctx.clearRect(0,0,w,h);
+      particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(255,255,255,0.08)";
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if(p.x<0||p.x>w) p.dx*=-1;
+        if(p.y<0||p.y>h) p.dy*=-1;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+    window.addEventListener("resize",()=>{w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight;});
+  </script>
+</body>
+</html>
